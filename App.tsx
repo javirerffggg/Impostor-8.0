@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Settings, Users, Ghost, Zap, Shuffle, RotateCcw, Monitor, ChevronRight, X, Check, ShieldAlert, Mic, LayoutGrid, CheckCheck, Eye, Lock, Fingerprint, Save, Trash2, Database, Beer, PartyPopper, MessageCircle, AlertTriangle, FileWarning, BarChart3, ScanEye, Flame, Timer, Percent, ShieldCheck, Unlock, FileText, Radio, Droplets, Gavel, Volume2, ChevronDown, ChevronUp, Palette, BookOpen, Network } from 'lucide-react';
 import { Background } from './components/Background';
@@ -1356,6 +1357,74 @@ function App() {
                                     <div className={`w-2.5 h-2.5 bg-white shadow-sm rounded-full absolute top-0.5 transition-all ${gameState.settings.nexusMode ? 'left-5' : 'left-0.5'}`} />
                                 </div>
                             </button>
+
+                             {/* MOVED: Party Mode Toggle */}
+                             <button 
+                                onClick={togglePartyMode}
+                                style={{ 
+                                    backgroundColor: gameState.settings.partyMode ? `${theme.accent}20` : 'transparent',
+                                    borderColor: gameState.settings.partyMode ? theme.accent : theme.border
+                                }}
+                                className="flex flex-col items-center justify-center p-3 rounded-xl border transition-all active:scale-95 hover:bg-white/5 gap-3"
+                            >
+                                <div className="flex flex-col items-center gap-1">
+                                    <Beer size={18} style={{ color: theme.text, opacity: gameState.settings.partyMode ? 1 : 0.5 }} />
+                                    <span style={{ color: theme.text }} className="text-[9px] font-black uppercase tracking-widest">Fiesta</span>
+                                </div>
+                                <div 
+                                    style={{ backgroundColor: gameState.settings.partyMode ? theme.accent : theme.border }}
+                                    className="w-8 h-4 rounded-full relative transition-colors"
+                                >
+                                    <div className={`w-2.5 h-2.5 bg-white shadow-sm rounded-full absolute top-0.5 transition-all ${gameState.settings.partyMode ? 'left-5' : 'left-0.5'}`} />
+                                </div>
+                            </button>
+
+                            {/* MOVED: Oracle Mode Toggle */}
+                            <button 
+                                disabled={!gameState.settings.hintMode}
+                                onClick={() => setGameState(prev => ({...prev, settings: {...prev.settings, oracleMode: !prev.settings.oracleMode}}))}
+                                style={{ 
+                                    backgroundColor: gameState.settings.oracleMode && gameState.settings.hintMode ? `${theme.accent}20` : 'transparent',
+                                    borderColor: gameState.settings.oracleMode && gameState.settings.hintMode ? theme.accent : theme.border,
+                                    opacity: gameState.settings.hintMode ? 1 : 0.5
+                                }}
+                                className="flex flex-col items-center justify-center p-3 rounded-xl border transition-all active:scale-95 hover:bg-white/5 gap-3"
+                            >
+                                <div className="flex flex-col items-center gap-1">
+                                    <Eye size={18} style={{ color: theme.text, opacity: gameState.settings.oracleMode && gameState.settings.hintMode ? 1 : 0.5 }} />
+                                    <span style={{ color: theme.text }} className="text-[9px] font-black uppercase tracking-widest">Oráculo</span>
+                                </div>
+                                <div 
+                                    style={{ backgroundColor: gameState.settings.oracleMode && gameState.settings.hintMode ? theme.accent : theme.border }}
+                                    className="w-8 h-4 rounded-full relative transition-colors"
+                                >
+                                    <div className={`w-2.5 h-2.5 bg-white shadow-sm rounded-full absolute top-0.5 transition-all ${gameState.settings.oracleMode && gameState.settings.hintMode ? 'left-5' : 'left-0.5'}`} />
+                                </div>
+                            </button>
+
+                            {/* MOVED: Vanguardia Mode Toggle */}
+                            <button 
+                                disabled={!gameState.settings.hintMode}
+                                onClick={() => setGameState(prev => ({...prev, settings: {...prev.settings, vanguardiaMode: !prev.settings.vanguardiaMode}}))}
+                                style={{ 
+                                    backgroundColor: gameState.settings.vanguardiaMode && gameState.settings.hintMode ? `${theme.accent}20` : 'transparent',
+                                    borderColor: gameState.settings.vanguardiaMode && gameState.settings.hintMode ? theme.accent : theme.border,
+                                    opacity: gameState.settings.hintMode ? 1 : 0.5
+                                }}
+                                className="flex flex-col items-center justify-center p-3 rounded-xl border transition-all active:scale-95 hover:bg-white/5 gap-3"
+                            >
+                                <div className="flex flex-col items-center gap-1">
+                                    <Zap size={18} style={{ color: theme.text, opacity: gameState.settings.vanguardiaMode && gameState.settings.hintMode ? 1 : 0.5 }} />
+                                    <span style={{ color: theme.text }} className="text-[9px] font-black uppercase tracking-widest">Vanguardia</span>
+                                </div>
+                                <div 
+                                    style={{ backgroundColor: gameState.settings.vanguardiaMode && gameState.settings.hintMode ? theme.accent : theme.border }}
+                                    className="w-8 h-4 rounded-full relative transition-colors"
+                                >
+                                    <div className={`w-2.5 h-2.5 bg-white shadow-sm rounded-full absolute top-0.5 transition-all ${gameState.settings.vanguardiaMode && gameState.settings.hintMode ? 'left-5' : 'left-0.5'}`} />
+                                </div>
+                            </button>
+
                         </div>
                     </div>
                     
@@ -1383,9 +1452,9 @@ function App() {
                                 borderRadius: theme.radius,
                                 boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
                             }}
-                            className="flex-1 py-4 border flex items-center justify-center gap-2 text-xs font-black uppercase tracking-widest hover:opacity-80 active:scale-95 transition-all backdrop-blur-md transform-gpu"
+                            className="flex-1 py-4 px-2 border flex items-center justify-center gap-2 text-xs font-black uppercase tracking-widest hover:opacity-80 active:scale-95 transition-all backdrop-blur-md transform-gpu"
                         >
-                            <Settings size={16} /> Ajustes y ayuda
+                            <Settings size={16} className="shrink-0" /> <span className="truncate">Ajustes y ayuda</span>
                         </button>
                     </div>
                 </div>
@@ -1567,13 +1636,13 @@ function App() {
                              <h3 style={{ color: theme.accent }} className="text-lg font-black uppercase tracking-widest">🔄 2. EL CICLO DE LA MISIÓN</h3>
                         </div>
                         
-                        <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">Fase I: Configuración (Setup)</h4>
+                        <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>Fase I: Configuración (Setup)</h4>
                             <p style={{ color: theme.sub }} className="text-xs">El Director de Partida añade a los agentes y selecciona las categorías. Aquí se activan los Protocolos Especiales (Troll, Arquitecto, Pista, etc.).</p>
                         </div>
                         
-                        <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">Fase II: Identificación (Escaneo Biométrico)</h4>
+                        <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>Fase II: Identificación (Escaneo Biométrico)</h4>
                             <p style={{ color: theme.sub }} className="text-xs mb-1">Los jugadores pasan el dispositivo uno por uno. Cada agente debe:</p>
                             <ul className="list-disc pl-4 text-xs space-y-1" style={{color: theme.sub}}>
                                 <li>Verificar su nombre en pantalla.</li>
@@ -1582,15 +1651,15 @@ function App() {
                             </ul>
                         </div>
 
-                         <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">Fase III: El Interrogatorio (Debate)</h4>
+                         <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>Fase III: El Interrogatorio (Debate)</h4>
                             <p style={{ color: theme.sub }} className="text-xs">Una vez todos conocen su identidad, el sistema designa a un Agente Inicial mediante el Protocolo VOCALIS.</p>
                              <p style={{ color: theme.sub }} className="text-xs">Cada jugador da una descripción de una sola palabra o frase corta sobre su secreto.</p>
                              <p className="text-xs font-bold text-red-400">Regla de Oro: No puedes decir la palabra exacta, pero si eres demasiado vago, sospecharán de ti.</p>
                         </div>
 
-                         <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">Fase IV: El Veredicto (Resultados)</h4>
+                         <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>Fase IV: El Veredicto (Resultados)</h4>
                             <p style={{ color: theme.sub }} className="text-xs">Tras el debate, el grupo vota. Se pulsa "Revelar Informe" para desclasificar las identidades y descubrir si el sistema fue comprometido o si la infiltración fue neutralizada.</p>
                         </div>
                     </section>
@@ -1602,25 +1671,25 @@ function App() {
                         </div>
                         <p style={{ color: theme.sub }} className="text-xs mb-2">El sistema v7.0 incluye módulos que alteran la lógica base del juego:</p>
 
-                         <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">📐 Modo ARQUITECTO (MDE v5.0)</h4>
+                         <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>📐 Modo ARQUITECTO (MDE v5.0)</h4>
                             <p style={{ color: theme.sub }} className="text-xs">El sistema elige aleatoriamente al primer civil de la lista para ser el Arquitecto. Antes de que nadie vea su rol, el Arquitecto elige la palabra de la ronda entre varias opciones.</p>
                              <p className="text-xs italic opacity-70" style={{color: theme.sub}}>Esto añade una capa de sospecha: ¿Elegirá el Arquitecto una palabra fácil o una difícil para pillar al impostor?</p>
                         </div>
 
-                        <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">👁️ Protocolo ORÁCULO</h4>
+                        <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>👁️ Protocolo ORÁCULO</h4>
                             <p style={{ color: theme.sub }} className="text-xs">Si el Modo Pista está activo, un civil aleatorio es designado como Oráculo. El Oráculo elige qué pista específica recibirá el Impostor.</p>
                              <p className="text-xs font-bold text-amber-400">Advertencia: El Impostor sabrá que su pista fue elegida por un humano, lo que genera un duelo mental directo entre ambos.</p>
                         </div>
 
-                         <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">📡 Protocolo NEXUS (Red de Infiltrados)</h4>
+                         <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>📡 Protocolo NEXUS (Red de Infiltrados)</h4>
                             <p style={{ color: theme.sub }} className="text-xs">En partidas con más de un impostor, este modo activa la comunicación por radio. Los impostores verán los nombres de sus compañeros en su tarjeta. Los civiles no saben que este protocolo está activo.</p>
                         </div>
 
-                        <div className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-2">
-                            <h4 className="font-bold text-white">🚩 Protocolo VANGUARDIA</h4>
+                        <div className="p-4 rounded-xl border space-y-2" style={{ backgroundColor: theme.cardBg, borderColor: theme.border }}>
+                            <h4 className="font-bold" style={{ color: theme.text }}>🚩 Protocolo VANGUARDIA</h4>
                             <p style={{ color: theme.sub }} className="text-xs">Si el azar designa a un Impostor como el primero en hablar (la posición más difícil), el sistema le otorga una Pista Adicional. Se notificará en la tarjeta con el aviso: <span className="text-red-400 font-mono text-[10px]">&gt;&gt; ESTADO: VANGUARDIA &lt;&lt;</span>.</p>
                         </div>
                      </section>
@@ -1702,80 +1771,6 @@ function App() {
                     >
                         <BookOpen size={16} /> Manual de Juego
                     </button>
-                </div>
-
-                <div className="mb-4 p-4 rounded-xl border border-dashed border-pink-500/50 bg-pink-500/10">
-                     <div className="flex items-center justify-between">
-                         <div className="space-y-1">
-                            <p className="text-sm font-black text-pink-400 flex items-center gap-2">
-                                MODO FIESTA <Beer size={14}/>
-                            </p>
-                            <p className="text-[10px] text-pink-300/70">Protocolo BACCHUS v4.0</p>
-                        </div>
-                         <button 
-                            onClick={togglePartyMode}
-                            style={{ backgroundColor: gameState.settings.partyMode ? '#ec4899' : 'rgba(255,255,255,0.1)' }}
-                            className="w-12 h-6 rounded-full relative transition-colors active:scale-90 transform-gpu"
-                        >
-                            <div className={`w-4 h-4 bg-white shadow-md rounded-full absolute top-1 transition-all ${gameState.settings.partyMode ? 'left-7' : 'left-1'}`} />
-                        </button>
-                    </div>
-                </div>
-
-                {/* ORACLE MODE TOGGLE (v7.0) */}
-                <div className="mb-4 p-4 rounded-xl border border-white/10 bg-white/5">
-                     <div className="flex items-center justify-between">
-                         <div className="space-y-1">
-                            <p style={{ color: theme.text }} className="text-sm font-bold flex items-center gap-2">
-                                Protocolo Oráculo <Eye size={14} className={gameState.settings.hintMode ? "text-violet-500" : "text-gray-500"}/>
-                            </p>
-                            <p style={{ color: theme.sub }} className="text-[10px]">
-                                {gameState.settings.hintMode 
-                                    ? "Civil elige pista para impostor" 
-                                    : "Requiere activar Modo Pistas"}
-                            </p>
-                        </div>
-                         <button 
-                            disabled={!gameState.settings.hintMode}
-                            onClick={() => setGameState(prev => ({...prev, settings: {...prev.settings, oracleMode: !prev.settings.oracleMode}}))}
-                            style={{ 
-                                backgroundColor: gameState.settings.oracleMode && gameState.settings.hintMode ? '#8b5cf6' : 'rgba(255,255,255,0.1)',
-                                opacity: gameState.settings.hintMode ? 1 : 0.5,
-                                cursor: gameState.settings.hintMode ? 'pointer' : 'not-allowed'
-                            }}
-                            className="w-12 h-6 rounded-full relative transition-colors active:scale-90 transform-gpu"
-                        >
-                            <div className={`w-4 h-4 bg-white shadow-md rounded-full absolute top-1 transition-all ${gameState.settings.oracleMode && gameState.settings.hintMode ? 'left-7' : 'left-1'}`} />
-                        </button>
-                    </div>
-                </div>
-
-                {/* VANGUARDIA MODE TOGGLE (v8.0) */}
-                <div className="mb-4 p-4 rounded-xl border border-white/10 bg-white/5">
-                     <div className="flex items-center justify-between">
-                         <div className="space-y-1">
-                            <p style={{ color: theme.text }} className="text-sm font-bold flex items-center gap-2">
-                                Protocolo Vanguardia <Zap size={14} className={gameState.settings.hintMode ? "text-red-400" : "text-gray-500"}/>
-                            </p>
-                            <p style={{ color: theme.sub }} className="text-[10px]">
-                                {gameState.settings.hintMode 
-                                    ? "Doble pista si Impostor inicia" 
-                                    : "Requiere activar Modo Pistas"}
-                            </p>
-                        </div>
-                         <button 
-                            disabled={!gameState.settings.hintMode}
-                            onClick={() => setGameState(prev => ({...prev, settings: {...prev.settings, vanguardiaMode: !prev.settings.vanguardiaMode}}))}
-                            style={{ 
-                                backgroundColor: gameState.settings.vanguardiaMode && gameState.settings.hintMode ? '#f87171' : 'rgba(255,255,255,0.1)',
-                                opacity: gameState.settings.hintMode ? 1 : 0.5,
-                                cursor: gameState.settings.hintMode ? 'pointer' : 'not-allowed'
-                            }}
-                            className="w-12 h-6 rounded-full relative transition-colors active:scale-90 transform-gpu"
-                        >
-                            <div className={`w-4 h-4 bg-white shadow-md rounded-full absolute top-1 transition-all ${gameState.settings.vanguardiaMode && gameState.settings.hintMode ? 'left-7' : 'left-1'}`} />
-                        </button>
-                    </div>
                 </div>
 
                 {/* AUDIO TOGGLE */}
