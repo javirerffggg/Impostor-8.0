@@ -1,6 +1,7 @@
 
+
 import React, { useState, useEffect, useRef } from 'react';
-import { Settings, Users, Ghost, Zap, Shuffle, RotateCcw, Monitor, ChevronRight, X, Check, ShieldAlert, Mic, LayoutGrid, CheckCheck, Eye, Lock, Fingerprint, Save, Trash2, Database, Beer, PartyPopper, MessageCircle, AlertTriangle, FileWarning, BarChart3, ScanEye, Flame, Timer, Percent, ShieldCheck, Unlock, FileText, Radio, Droplets, Gavel, Volume2, ChevronDown, ChevronUp, Palette, BookOpen, Network } from 'lucide-react';
+import { Settings, Users, Ghost, Zap, Shuffle, RotateCcw, Monitor, ChevronRight, X, Check, ShieldAlert, Mic, LayoutGrid, CheckCheck, Eye, Lock, Fingerprint, Save, Trash2, Database, Beer, PartyPopper, MessageCircle, AlertTriangle, FileWarning, BarChart3, ScanEye, Flame, Timer, Percent, ShieldCheck, Unlock, FileText, Radio, Droplets, Gavel, Volume2, ChevronDown, ChevronUp, Palette, BookOpen, Network, Activity, Sparkles, AudioWaveform } from 'lucide-react';
 import { Background } from './components/Background';
 import { IdentityCard } from './components/IdentityCard';
 import { PartyNotification } from './components/PartyNotification';
@@ -75,8 +76,8 @@ const ResultsView: React.FC<{
         const targetName = gameState.startingPlayer || "Nadie";
         const allNames = gameState.players.map(p => p.name);
         
-        // Scan phase (1.5s)
-        const scanDuration = 1500;
+        // Scan phase (2.0s for dramatic effect)
+        const scanDuration = 2000;
         const startTime = Date.now();
 
         interval = window.setInterval(() => {
@@ -92,7 +93,7 @@ const ResultsView: React.FC<{
                 if (navigator.vibrate) navigator.vibrate([30, 80]); // "Hydraulic brake" feel
                 clearInterval(interval);
             }
-        }, 60);
+        }, 80);
 
         return () => clearInterval(interval);
     }, [isDecrypted, gameState.startingPlayer, gameState.players]);
@@ -130,7 +131,7 @@ const ResultsView: React.FC<{
                 {/* Header & Timer */}
                 <div className="w-full text-center space-y-4">
                     <div className="flex items-center justify-center gap-2 opacity-70">
-                        <Mic size={16} className="text-red-500 animate-pulse" />
+                        <Mic size={16} className="animate-pulse" style={{ color: theme.accent }} />
                         <p style={{ color: theme.sub }} className="text-xs font-black uppercase tracking-[0.3em]">DEBATE EN CURSO</p>
                     </div>
                     <div className="relative">
@@ -147,36 +148,124 @@ const ResultsView: React.FC<{
                     </div>
                 </div>
 
-                {/* VOCALIS WIDGET */}
-                <div className="w-full max-w-sm text-center relative z-20 flex-1 flex flex-col justify-center">
-                    <h3 
-                        className="text-xl font-bold uppercase tracking-[0.2em] transition-all duration-300"
-                        style={{ color: theme.text, opacity: 0.9 }}
-                    >
-                        EMPIEZA A HABLAR
-                    </h3>
+                {/* REDESIGNED VOCALIS PRISM CONTAINER - ESTÉTICO */}
+                <div className="w-full max-w-xs aspect-square relative z-20 flex flex-col items-center justify-center group">
                     
+                    {/* 0. EXPLOSION AURA (Triggered on lock) */}
+                    {vocalisLocked && (
+                         <div 
+                            className="absolute inset-0 rounded-3xl z-0 pointer-events-none"
+                            style={{ 
+                                backgroundColor: theme.accent,
+                                animation: 'aura-explosion 1.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards',
+                                opacity: 0.6
+                            }}
+                        />
+                    )}
+
+                    {/* 1. Animated Gradient Aura (Idle/Scanning) */}
                     <div 
-                        className={`mt-6 text-5xl font-black uppercase tracking-tighter leading-none transition-all duration-300 transform-gpu break-words ${vocalisLocked ? 'scale-110' : 'blur-[2px]'}`}
+                        className={`absolute inset-0 rounded-3xl blur-2xl transition-all duration-700 ease-out`}
+                        style={{ 
+                            background: vocalisLocked 
+                                ? `linear-gradient(135deg, ${theme.accent}60, ${theme.accent}00)`
+                                : `conic-gradient(from 0deg, transparent, ${theme.accent}40, transparent)`,
+                            animation: vocalisLocked ? 'pulse 2s infinite' : 'spin-slow 4s linear infinite',
+                            opacity: vocalisLocked ? 0.8 : 0.4
+                        }}
+                    />
+
+                    {/* 2. Glass Card Container (Dynamic Theme Background) */}
+                    <div 
+                        className="relative w-full h-full rounded-3xl border flex flex-col items-center justify-between p-6 overflow-hidden shadow-2xl transition-all duration-500 backdrop-blur-xl"
                         style={{
-                            color: vocalisLocked ? theme.accent : theme.text,
-                            opacity: vocalisLocked ? 1 : 0.3,
-                            textShadow: vocalisLocked ? `0 0 40px ${theme.accent}` : 'none'
+                            // Dynamic Background based on theme
+                            background: vocalisLocked 
+                                ? `linear-gradient(145deg, ${theme.cardBg}, ${theme.accent}20)` 
+                                : `linear-gradient(145deg, ${theme.cardBg}, ${theme.bg}40)`,
+                            borderColor: vocalisLocked ? theme.accent : 'rgba(255,255,255,0.1)',
+                            boxShadow: vocalisLocked ? `0 0 50px ${theme.accent}50` : '0 10px 30px rgba(0,0,0,0.2)'
                         }}
                     >
-                        {scannedName}
-                    </div>
+                        {/* Decorative Grid */}
+                        <div className="absolute inset-0 opacity-10 pointer-events-none" 
+                             style={{ backgroundImage: `radial-gradient(circle, ${theme.text} 1px, transparent 1px)`, backgroundSize: '16px 16px' }} 
+                        />
 
-                    {gameState.settings.partyMode && (
-                        <div className="mt-8 text-center opacity-80 animate-bounce">
-                            <p className="text-[10px] font-bold text-pink-400 uppercase tracking-widest border border-pink-500/30 px-3 py-1 rounded-full inline-block bg-pink-500/10">
-                                Modo Fiesta Activo
-                            </p>
+                        {/* Top Label */}
+                        <div className="relative z-10 w-full flex items-center justify-between">
+                            <div 
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all duration-500"
+                                style={{ 
+                                    backgroundColor: vocalisLocked ? theme.accent : `${theme.cardBg}80`,
+                                    borderColor: vocalisLocked ? theme.accent : theme.border,
+                                    color: vocalisLocked ? '#fff' : theme.sub
+                                }}
+                            >
+                                {vocalisLocked ? <Sparkles size={12} className="animate-spin-slow text-white" /> : <Activity size={12} className="animate-pulse" />}
+                                <span className="text-[9px] font-bold uppercase tracking-widest">
+                                    {vocalisLocked ? "Voz Detectada" : "Escaneando"}
+                                </span>
+                            </div>
+                            <div className="flex gap-1">
+                                <div className={`w-1.5 h-1.5 rounded-full ${vocalisLocked ? 'bg-green-500' : 'bg-red-500 animate-pulse'}`} />
+                                <div className={`w-1.5 h-1.5 rounded-full ${vocalisLocked ? 'bg-green-500 delay-75' : 'bg-white/20'}`} />
+                                <div className={`w-1.5 h-1.5 rounded-full ${vocalisLocked ? 'bg-green-500 delay-150' : 'bg-white/20'}`} />
+                            </div>
                         </div>
-                    )}
+
+                        {/* Center Name Display */}
+                        <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full">
+                            <p 
+                                className="text-[10px] font-black uppercase tracking-[0.3em] mb-2 transition-all duration-500"
+                                style={{ 
+                                    color: vocalisLocked ? theme.accent : theme.sub,
+                                    opacity: vocalisLocked ? 1 : 0.6
+                                }}
+                            >
+                                {vocalisLocked ? "INICIA EL DEBATE" : "ANALIZANDO BIOMETRÍA"}
+                            </p>
+                            
+                            <h2 
+                                className={`text-4xl font-black uppercase text-center leading-none tracking-tight break-words transition-all duration-300 transform-gpu
+                                ${vocalisLocked ? 'scale-110 blur-0' : 'scale-100 blur-[1.5px]'}`}
+                                style={{ 
+                                    color: theme.text,
+                                    textShadow: vocalisLocked ? `0 0 20px ${theme.accent}, 0 0 60px ${theme.accent}80` : 'none',
+                                    // Removed WebkitBackgroundClip to ensure visibility on light themes
+                                }}
+                            >
+                                {scannedName}
+                            </h2>
+
+                            {/* Party Mode Badge inside Widget */}
+                            {gameState.settings.partyMode && vocalisLocked && (
+                                <div className="mt-4 bg-pink-500/20 border border-pink-500/50 rounded px-2 py-0.5 animate-bounce">
+                                    <span className="text-[8px] font-black text-pink-300 uppercase tracking-widest">MODO FIESTA</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Bottom Audio Visualizer */}
+                        <div className="relative z-10 w-full flex items-end justify-center gap-[3px] h-10 px-4">
+                            {[...Array(15)].map((_, i) => (
+                                <div 
+                                    key={i}
+                                    className="w-1 rounded-full transition-all duration-[50ms]"
+                                    style={{ 
+                                        height: vocalisLocked ? '15%' : `${20 + Math.random() * 80}%`, // Static when locked, crazy when scanning
+                                        backgroundColor: vocalisLocked 
+                                            ? (i % 2 === 0 ? theme.accent : theme.sub)
+                                            : `${theme.text}40`, // Translucent theme text color
+                                        animation: vocalisLocked ? 'none' : `equalizer 0.4s infinite alternate -${i * 0.1}s` 
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
-                {/* ALONGATED BUTTON CONTAINER */}
+                {/* ALONGATED BUTTON CONTAINER - DYNAMIC BACKGROUND */}
                 <div className="relative w-full max-w-sm flex flex-col items-center justify-center mb-8">
                     
                     {/* EXPANDING AURA BEHIND */}
@@ -188,21 +277,22 @@ const ResultsView: React.FC<{
 
                     {/* THE ELONGATED BUTTON */}
                     <button
-                        className="relative w-full h-24 rounded-full overflow-hidden touch-none select-none transition-all duration-200 active:scale-[0.98] group"
+                        className="relative w-full h-24 rounded-full overflow-hidden touch-none select-none transition-all duration-200 active:scale-[0.98] group border"
                         style={{ 
+                            // Dynamic button background based on Theme
+                            background: `linear-gradient(to bottom, ${theme.cardBg}, ${theme.bg})`,
+                            borderColor: theme.border,
                             boxShadow: isHoldingDecrypt 
                                 ? `0 0 50px ${theme.accent}60, inset 0 0 20px ${theme.accent}20` 
-                                : `0 20px 40px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)`
+                                : `0 10px 30px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)`
                         }}
                         onPointerDown={() => setIsHoldingDecrypt(true)}
                         onPointerUp={() => setIsHoldingDecrypt(false)}
                         onPointerLeave={() => setIsHoldingDecrypt(false)}
                         onContextMenu={(e) => e.preventDefault()}
                     >
-                        {/* 1. Base Glass Layer */}
-                        <div className="absolute inset-0 backdrop-blur-xl bg-black/40 border border-white/10 rounded-full" />
-
-                        {/* 2. Progress Fill (Gradient) */}
+                        
+                        {/* 1. Progress Fill (Gradient) */}
                         <div 
                             className="absolute top-0 left-0 h-full transition-all duration-75 ease-linear"
                             style={{ 
@@ -212,7 +302,7 @@ const ResultsView: React.FC<{
                             }}
                         />
 
-                        {/* 3. Shimmer (Idle) */}
+                        {/* 2. Shimmer (Idle) */}
                         {!isHoldingDecrypt && (
                             <div className="absolute inset-0 rounded-full overflow-hidden">
                                  <div 
@@ -222,12 +312,12 @@ const ResultsView: React.FC<{
                             </div>
                         )}
 
-                        {/* 4. Content Layout */}
+                        {/* 3. Content Layout */}
                         <div className="relative z-10 flex items-center justify-between px-6 w-full h-full">
                             
                             {/* Left Icon (Fingerprint) */}
                             <div 
-                                className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 border ${isHoldingDecrypt ? 'bg-white scale-110 rotate-12 border-transparent' : 'bg-black/20 border-white/10'}`}
+                                className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 border ${isHoldingDecrypt ? 'bg-white scale-110 rotate-12 border-transparent' : 'bg-black/10 border-white/10'}`}
                                 style={{ color: isHoldingDecrypt ? theme.accent : theme.text }}
                             >
                                 <Fingerprint size={28} className={isHoldingDecrypt ? 'animate-pulse' : ''} />
@@ -238,15 +328,15 @@ const ResultsView: React.FC<{
                                  <span 
                                     className="text-sm font-black uppercase tracking-[0.2em] transition-all duration-300"
                                     style={{ 
-                                        color: '#ffffff',
-                                        textShadow: isHoldingDecrypt ? `0 0 15px ${theme.accent}` : '0 2px 4px rgba(0,0,0,0.5)'
+                                        color: theme.text,
+                                        textShadow: isHoldingDecrypt ? `0 0 15px ${theme.accent}` : 'none'
                                     }}
                                 >
                                     {isHoldingDecrypt ? (decryptProgress > 90 ? "ACCESO..." : "ANALIZANDO") : "MANTENER"}
                                 </span>
                                 <span 
                                     className="text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
-                                    style={{ color: isHoldingDecrypt ? 'rgba(255,255,255,0.9)' : theme.sub }}
+                                    style={{ color: isHoldingDecrypt ? theme.text : theme.sub }}
                                 >
                                     {isHoldingDecrypt ? `${decryptProgress}% COMPLETADO` : "PARA RESOLVER"}
                                 </span>
@@ -255,7 +345,7 @@ const ResultsView: React.FC<{
                             {/* Right Icon (Lock/Unlock) */}
                             <div 
                                 className={`transition-all duration-500 transform ${isHoldingDecrypt ? 'opacity-100 translate-x-0 rotate-0' : 'opacity-30 translate-x-4 -rotate-12'}`}
-                                style={{ color: '#ffffff' }}
+                                style={{ color: theme.text }}
                             >
                                 {decryptProgress > 90 ? <Unlock size={24} /> : <Lock size={24} />}
                             </div>
@@ -476,11 +566,24 @@ const ResultsView: React.FC<{
 
             {/* Animations Styles */}
             <style>{`
+                @keyframes aura-explosion {
+                    0% { transform: scale(0.9); opacity: 0.8; border-radius: 2rem; }
+                    50% { opacity: 0.4; }
+                    100% { transform: scale(4); opacity: 0; border-radius: 50%; }
+                }
                 @keyframes scan {
                     0% { top: -20%; opacity: 0; }
                     10% { opacity: 1; }
                     90% { opacity: 1; }
                     100% { top: 120%; opacity: 0; }
+                }
+                @keyframes spin-slow {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+                @keyframes equalizer {
+                    0% { height: 10%; }
+                    100% { height: 90%; }
                 }
             `}</style>
         </div>
@@ -2006,6 +2109,14 @@ function App() {
                 @keyframes scan_1s_infinite_linear {
                     0% { top: 0%; }
                     100% { top: 100%; }
+                }
+                @keyframes spin-slow {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+                @keyframes equalizer {
+                    0% { height: 10%; }
+                    100% { height: 90%; }
                 }
             `}</style>
         </div>
